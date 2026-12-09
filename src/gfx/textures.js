@@ -247,18 +247,6 @@ export function generateTextures(scene) {
     g.fillStyle(0x222222).fillCircle(14, 74, 6).fillCircle(44, 74, 6);
   });
 
-  gen(scene, 'dog', 84, 60, (g) => {
-    g.lineStyle(5, 0x7a4a22).lineBetween(16, 28, 4, 12);
-    g.fillStyle(0x8b5a2b).fillEllipse(40, 32, 52, 24);
-    g.fillStyle(0x7a4a22).fillRect(20, 38, 7, 20).fillRect(30, 38, 7, 20).fillRect(48, 38, 7, 20).fillRect(57, 38, 7, 20);
-    g.fillStyle(0x8b5a2b).fillCircle(66, 20, 13);
-    g.fillStyle(0xa7744a).fillEllipse(78, 25, 16, 11);
-    g.fillStyle(0x222222).fillCircle(84, 23, 3).fillCircle(68, 16, 2.2);
-    g.fillStyle(0x5e3b1c).fillEllipse(58, 18, 10, 20);
-    g.fillStyle(COLORS.red).fillRect(56, 28, 6, 12);
-    g.fillStyle(COLORS.gold).fillCircle(60, 41, 3);
-  });
-
   // ---------- huizen ----------
   const variants = [
     { wall: 0x6d8bb3, roof: 0x34384f, door: 0x8e3b2f },

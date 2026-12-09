@@ -169,13 +169,6 @@ class AudioManager {
     this.noise(0.25, { vol: 0.2, when: 0.12, filter: 'highpass', freq: 3000 });
   }
 
-  bark() {
-    for (const w of [0, 0.18]) {
-      this.tone(560, 0.11, { type: 'sawtooth', vol: 0.12, slide: 280, when: w });
-      this.noise(0.09, { vol: 0.15, filter: 'bandpass', freq: 900, q: 2, when: w });
-    }
-  }
-
   horn() {
     this.tone(330, 0.45, { type: 'square', vol: 0.07, attack: 0.02 });
     this.tone(415, 0.45, { type: 'square', vol: 0.07, attack: 0.02 });

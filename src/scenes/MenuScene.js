@@ -96,7 +96,7 @@ export class MenuScene extends Phaser.Scene {
           '3.  Stop zo precies mogelijk in het gele vak bij Martin.',
           '4.  Tik op "Laadklep openen" om de pallet uit te laden.',
           '5.  ◀ ▶ rijden met de pompwagen, ▲ ▼ van baan wisselen.',
-          '6.  Ontwijk fiets, hond en sneeuwpop en ga rustig over de stoeprand.',
+          '6.  Ontwijk fiets, slee en sneeuwpop en ga rustig over de stoeprand.',
         ]
       : [
           '1.  Rijden: → / D is gas, ← / A is remmen en achteruit. H = toeteren.',
@@ -104,7 +104,7 @@ export class MenuScene extends Phaser.Scene {
           '3.  Stop zo precies mogelijk in het gele vak bij Martin.',
           '4.  Spatie of de knop opent de laadklep.',
           '5.  Pompwagen: ← → rijden, ↑ ↓ van baan wisselen.',
-          '6.  Ontwijk fiets, hond en sneeuwpop en ga rustig over de stoeprand.',
+          '6.  Ontwijk fiets, slee en sneeuwpop en ga rustig over de stoeprand.',
         ];
     const c = this.add.container(W / 2, H / 2).setDepth(500).setVisible(false);
     const bg = this.add.graphics();

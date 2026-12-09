@@ -33,7 +33,6 @@ const OBSTACLES = [
   { type: 'bike', x: 950, lane: 0, w: 90 },
   { type: 'sled', x: 1090, lane: 2, w: 80 },
   { type: 'snowman', x: 1390, lane: 1, w: 52 },
-  { type: 'dog', x: 1590, lane: 0, w: 62 },
   { type: 'bike', x: 1780, lane: 2, w: 90 },
   { type: 'bin', x: 1960, lane: 0, w: 46 },
   { type: 'snowman', x: 2120, lane: 1, w: 52 },
@@ -63,7 +62,6 @@ export class DeliveryScene extends Phaser.Scene {
     this.tilt = 0;
     this.tiltV = 0;
     this.invuln = 0;
-    this.barkCooldown = 0;
 
     this.cameras.main.setBounds(0, 0, WORLD_W, H);
     this.cameras.main.fadeIn(500, 0, 0, 0);
@@ -232,22 +230,12 @@ export class DeliveryScene extends Phaser.Scene {
   buildObstacles() {
     this.obstacles = OBSTACLES.map((o) => {
       const y = LANES[o.lane];
-      const sprite = this.add.image(o.x, y, o.type).setOrigin(0.5, 1);
-      const obj = { ...o, y, sprite };
-      if (o.type === 'dog') {
-        this.tweens.add({
-          targets: obj,
-          y: LANES[2],
-          duration: 1600,
-          hold: 500,
-          repeatDelay: 500,
-          yoyo: true,
-          repeat: -1,
-          ease: 'Sine.inOut',
-          onYoyo: () => sprite.setFlipX(!sprite.flipX),
-        });
-      }
-      return obj;
+      const sprite = this.add
+        .image(o.x, y, o.type)
+        .setOrigin(0.5, 1)
+        .setScale(laneScale(y))
+        .setDepth(y - 1);
+      return { ...o, y, sprite };
     });
   }
 
@@ -296,7 +284,7 @@ export class DeliveryScene extends Phaser.Scene {
     ]);
     const hint = isTouch(this)
       ? '◀ ▶ rijden · ▲ ▼ van baan wisselen · ontwijk de obstakels!'
-      : '← → rijden · ↑ ↓ van baan wisselen · ontwijk fiets, hond en sneeuwpop!';
+      : '← → rijden · ↑ ↓ van baan wisselen · ontwijk fiets, slee en sneeuwpop!';
     this.hint = txt(this, W / 2, H - 24, hint, { fontSize: '22px', fontStyle: 'bold' })
       .setOrigin(0.5, 1)
       .setShadow(0, 2, '#000', 3, false, true)
@@ -324,12 +312,6 @@ export class DeliveryScene extends Phaser.Scene {
     if (!deltaMs) return;
     const dt = Math.min(deltaMs / 1000, 0.05);
     const input = this.readInput();
-
-    // hond beweegt altijd
-    for (const o of this.obstacles) {
-      o.sprite.y = o.y;
-      o.sprite.setScale(laneScale(o.y)).setDepth(o.y - 1);
-    }
 
     if (this.state === 'celebrate') {
       if (input.action && this.scoreButton) this.toScore();
@@ -387,13 +369,6 @@ export class DeliveryScene extends Phaser.Scene {
       }
     }
 
-    // blaffende hond
-    this.barkCooldown -= dt;
-    const dog = this.obstacles.find((o) => o.type === 'dog');
-    if (dog && this.barkCooldown <= 0 && Math.abs(dog.x - front) < 260) {
-      audio.bark();
-      this.barkCooldown = 2.2 + Math.random();
-    }
 
     // kantelen van het cadeau
     if (this.state === 'play') {
@@ -435,8 +410,8 @@ export class DeliveryScene extends Phaser.Scene {
   }
 
   onHit(o) {
-    const names = { bike: 'de fiets', sled: 'de slee', snowman: 'de sneeuwpop', dog: 'de hond', bin: 'de kliko' };
-    const dmg = o.type === 'dog' ? 8 : 10;
+    const names = { bike: 'de fiets', sled: 'de slee', snowman: 'de sneeuwpop', bin: 'de kliko' };
+    const dmg = 10;
     this.addDamage(dmg);
     this.run.hits++;
     this.invuln = 0.9;
@@ -444,7 +419,6 @@ export class DeliveryScene extends Phaser.Scene {
     this.tiltV += 2.4 * dir;
     this.vx = -dir * Math.max(90, Math.abs(this.vx) * 0.5);
     if (dir > 0) this.x = Math.min(this.x, o.x - o.w / 2 - 152);
-    if (o.type === 'dog') audio.bark();
     audio.thud(0.9);
     this.cameras.main.shake(180, 0.006);
     this.tweens.add({ targets: o.sprite, angle: { from: -8, to: 8 }, duration: 70, yoyo: true, repeat: 2, onComplete: () => o.sprite.setAngle(0) });

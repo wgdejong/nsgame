@@ -9,7 +9,7 @@ Rijd met de oranje bezorgtruck door een besneeuwde straat en parkeer zo precies 
 1. **Rijden**: geef gas en rem met eenvoudige physics: heuvels, dalen en verkeersdrempels. Ga je te hard over een drempel, dan raakt het pakket beschadigd.
 2. **Parkeren**: stop in het gele vak bij het huis met het naambordje *Martin*. Hoe preciezer je parkeert, hoe hoger de bonus.
 3. **Laadklep**: de klep gaat open en zakt als laadlift naar de grond. Daarna rolt de pallet met het cadeau ("Equinix – Kerstcadeau", met strik) eruit.
-4. **Pompwagen**: rijd naar de voordeur en wissel van baan om een fiets, slee, sneeuwpop, kliko en een rondrennende hond te ontwijken. Ga rustig over de stoeprand. Door botsingen en harde bewegingen gaat het cadeau wiebelen. Valt het om, dan kost dat punten.
+4. **Pompwagen**: rijd naar de voordeur en wissel van baan om een fiets, slee, sneeuwpop en kliko te ontwijken. Ga rustig over de stoeprand. Door botsingen en harde bewegingen gaat het cadeau wiebelen. Valt het om, dan kost dat punten.
 5. **Feest**: na de deurbel gaat de deur open en danst Martin blij, met confetti, extra sneeuw en de tekst *"Vrolijk kerstfeest, Martin!"*.
 6. **Score**: je krijgt punten voor parkeren, snelheid, bezorgtijd en hoe heel het pakket nog is, plus 1 tot 3 sterren. De highscore wordt lokaal bewaard.
 
@@ -79,7 +79,7 @@ nsgame/
 ## Graphics en geluid
 
 - Alle graphics worden **met code getekend** (Phaser Graphics → textures). Er worden geen afbeeldingen geladen en er worden geen officiële logobestanden gebruikt. De truck is een eigen interpretatie in oranje met blauwe accenten.
-- Alle geluid wordt **live gemaakt met de Web Audio API**: motor, achteruitpiep, toeter, laadlift, hond, deurbel, gejuich en de muziek. De kerstmuziek is *Jingle Bells* (James Lord Pierpont, 1857, publiek domein).
+- Alle geluid wordt **live gemaakt met de Web Audio API**: motor, achteruitpiep, toeter, laadlift, deurbel, gejuich en de muziek. De kerstmuziek is *Jingle Bells* (James Lord Pierpont, 1857, publiek domein).
 
 ## Publiceren met GitHub Pages
 
