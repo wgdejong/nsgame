@@ -35,7 +35,6 @@ const OBSTACLES = [
   { type: 'snowman', x: 1390, lane: 1, w: 52 },
   { type: 'bike', x: 1780, lane: 2, w: 90 },
   { type: 'bin', x: 1960, lane: 0, w: 46 },
-  { type: 'snowman', x: 2420, lane: 1, w: 52 },
 ];
 
 const CURBS = [

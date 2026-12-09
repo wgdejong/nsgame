@@ -1,7 +1,7 @@
 // Gedeelde constanten voor het hele spel.
 
 /** Versie van het spel: verhoog dit bij elke wijziging. */
-export const VERSION = '1.2.1';
+export const VERSION = '1.2.2';
 
 /**
  * Build-id: lokaal 'dev'. De GitHub Pages-workflow vervangt dit
