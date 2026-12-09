@@ -27,6 +27,8 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html src assets _site/
+          sed -i "s/export const BUILD = 'dev';/export const BUILD = '${GITHUB_SHA::7}';/" _site/src/config.js
+          grep "export const BUILD" _site/src/config.js
 
       - uses: actions/configure-pages@v5
 

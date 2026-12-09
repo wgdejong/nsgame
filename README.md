@@ -90,3 +90,10 @@ De workflow in `.github/workflows/pages.yml` publiceert het spel bij elke push n
 - **Moeilijkheid**: de constanten bovenaan `DriveScene.js` (heuvels, drempels, parkeerplek) en `DeliveryScene.js` (obstakels, snelheden, kantelgrens).
 - **Puntentelling**: `src/utils/scoring.js`.
 - **Teksten en namen**: zoek op `Martin` of `Equinix` in `src/`.
+
+## Versie
+
+Rechtsonder op het startscherm staat de versie, bijvoorbeeld `v1.2.0 · build 1a2b3c4`.
+
+- **Versienummer**: `VERSION` in `src/config.js`. Verhoog dit bij elke wijziging.
+- **Build**: de GitHub Pages-workflow vult hier automatisch de korte commit-hash in. Zo zie je meteen welke push online staat. Lokaal staat er `build dev`.

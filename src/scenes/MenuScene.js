@@ -1,6 +1,6 @@
 // Startscherm met rijdende truck, uitleg en highscore.
 
-import { W, H, COLORS, STORAGE } from '../config.js';
+import { W, H, COLORS, STORAGE, VERSION, BUILD } from '../config.js';
 import { audio } from '../audio/AudioManager.js';
 import { createTruck, TRUCK } from '../objects/Truck.js';
 import { addSky, addHills, addSnow, LightString, lightsOnHouse } from '../gfx/environment.js';
@@ -77,6 +77,10 @@ export class MenuScene extends Phaser.Scene {
         .setStroke('#0b1433', 5)
         .setDepth(100);
     }
+
+    txt(this, W - 16, H - 12, `v${VERSION} · build ${BUILD}`, { fontSize: '18px', color: '#3a4870' })
+      .setOrigin(1, 1)
+      .setDepth(100);
 
     this.buildHelp();
     addTopBar(this);

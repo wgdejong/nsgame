@@ -14,12 +14,12 @@ import { makeButton } from '../ui/Button.js';
 import { txt, fixed, tweenP, waitP, fmtTime, isTouch } from '../utils/helpers.js';
 import { newRun } from '../utils/scoring.js';
 
-const WORLD_W = 2750;
+const WORLD_W = 3150;
 const FACADE_Y = 480;
 const LANES = [530, 600, 670];
 const CURB_X = 640;
 const EDGE_X = 1180;
-const HX = 2400; // midden van de voordeur
+const HX = 2800; // midden van de voordeur (ruim 550 px vrij na het laatste obstakel)
 const HOUSE_SCALE = 1.25;
 const ARRIVE_FRONT = HX - 80;
 
