@@ -1,0 +1,25 @@
+# Afhankelijkheden en build-output (voor als er later een bundler bij komt)
+node_modules/
+dist/
+build/
+.cache/
+
+# Logbestanden
+*.log
+npm-debug.log*
+
+# Omgevingsvariabelen / geheimen
+.env
+.env.*
+
+# Editor- en OS-bestanden
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Lokale Claude Code-instellingen
+.claude/settings.local.json
