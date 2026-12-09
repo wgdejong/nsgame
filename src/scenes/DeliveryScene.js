@@ -6,6 +6,8 @@ import { audio } from '../audio/AudioManager.js';
 import { createTruck, TRUCK } from '../objects/Truck.js';
 import { createPresent } from '../objects/Present.js';
 import { createMartin } from '../objects/Martin.js';
+import { createRack } from '../objects/Rack.js';
+import { Fireworks } from '../gfx/fireworks.js';
 import { addSky, addHills, addSnow, LightString, lightsOnHouse } from '../gfx/environment.js';
 import { addTopBar } from '../ui/TopBar.js';
 import { TouchControls } from '../ui/TouchControls.js';
@@ -547,7 +549,22 @@ export class DeliveryScene extends Phaser.Scene {
       .setAlpha(0);
     this.tweens.add({ targets: sub, alpha: 1, delay: 700, duration: 600 });
 
-    this.tweens.add({ targets: this.present.bow, scale: 1.3, duration: 260, yoyo: true, repeat: 5 });
+    this.tweens.add({ targets: this.present.bow, scale: 1.3, duration: 260, yoyo: true, repeat: 2 });
+
+    // cadeau open: er zit een serverrack in
+    this.time.delayedCall(1500, () => this.revealPresent());
+
+    // vuurwerk met het Equinix-logo; de titel maakt even plaats
+    this.fireworks = new Fireworks(this);
+    this.time.delayedCall(4200, () => {
+      this.tweens.add({ targets: [title, sub], alpha: 0, duration: 500 });
+      this.fireworks.startShow({ avoid: { x1: 60, x2: 560 } });
+    });
+    this.time.delayedCall(4800, async () => {
+      await this.fireworks.logo(310, 175, 0.45, 7000);
+      this.tweens.add({ targets: [title, sub], alpha: 1, duration: 600 });
+      this.time.delayedCall(3000, () => this.fireworks.stopShow());
+    });
 
     this.time.delayedCall(2800, () => {
       this.scoreButton = makeButton(this, W / 2, H - 70, 'Bekijk je score ▶', () => this.toScore(), { w: 340 });
@@ -556,6 +573,47 @@ export class DeliveryScene extends Phaser.Scene {
       this.scoreButton.setScale(0);
       this.tweens.add({ targets: this.scoreButton, scale: 1, duration: 400, ease: 'Back.out' });
     });
+  }
+
+  async revealPresent() {
+    const { container, cargo, bow } = this.present;
+    const sc = this.rig.scaleX;
+    const wx = this.rig.x + 80 * sc;
+    const wy = this.rig.y - 84 * sc;
+
+    // inpakpapier vliegt eraf
+    audio.pop();
+    const paper = this.add.particles(wx, wy, 'px', {
+      speed: { min: 150, max: 420 },
+      angle: { min: 200, max: 340 },
+      gravityY: 600,
+      rotate: { start: 0, end: 540 },
+      scale: { min: 0.8, max: 1.5 },
+      tint: [COLORS.red, COLORS.gold, 0xa00c24],
+      lifespan: 1800,
+      emitting: false,
+    });
+    paper.setDepth(this.rig.depth + 1);
+    paper.explode(60);
+    this.tweens.add({ targets: bow, y: bow.y - 90, rotation: 1.2, alpha: 0, duration: 700, ease: 'Quad.out' });
+    const wrapping = cargo.list.filter((o) => o !== bow);
+    await tweenP(this, { targets: wrapping, scaleX: 1.25, scaleY: 0, alpha: 0, duration: 350, ease: 'Quad.in' });
+
+    // het serverrack
+    const rack = createRack(this, 0, -20);
+    container.add(rack.container);
+    rack.container.setScale(0);
+    audio.success();
+    await tweenP(this, { targets: rack.container, scale: 0.85, duration: 600, ease: 'Back.out' });
+
+    const captionY = this.rig.y - (20 + rack.height * 0.85) * sc - 28;
+    const caption = txt(this, wx, captionY, 'Een 19-inch serverrack!', { fontSize: '24px', fontStyle: 'bold', color: '#ffffff' })
+      .setOrigin(0.5)
+      .setStroke('#0b1433', 6)
+      .setDepth(990)
+      .setScale(0);
+    this.tweens.add({ targets: caption, scale: 1, duration: 400, ease: 'Back.out' });
+    this.tweens.add({ targets: caption, y: captionY - 6, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut', delay: 400 });
   }
 
   toScore() {

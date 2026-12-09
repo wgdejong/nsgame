@@ -7,6 +7,7 @@ import { storage } from '../utils/helpers.js';
 
 const NOTE = { C4: 60, D4: 62, E4: 64, F4: 65, G4: 67, A4: 69, B4: 71, C5: 72 };
 const midiToFreq = (m) => 440 * Math.pow(2, (m - 69) / 12);
+const rand = (a, b) => a + Math.random() * (b - a);
 
 // Melodie van het refrein, [noot, duur in tellen]. 16 maten van 4 tellen.
 const LINE_A = [
@@ -167,6 +168,20 @@ class AudioManager {
     this.noise(0.5, { vol: 0.5, freq: 1400 });
     this.tone(140, 0.4, { type: 'triangle', vol: 0.4, slide: 50 });
     this.noise(0.25, { vol: 0.2, when: 0.12, filter: 'highpass', freq: 3000 });
+  }
+
+  whistle() {
+    this.tone(rand(1300, 1700), 0.9, { type: 'sine', vol: 0.025, slide: rand(500, 700), attack: 0.05 });
+    this.noise(0.8, { vol: 0.03, filter: 'bandpass', freq: 3000, q: 4, attack: 0.05 });
+  }
+
+  boom() {
+    this.noise(0.9, { vol: 0.35, freq: 260 });
+    this.tone(75, 0.5, { type: 'sine', vol: 0.3, slide: 35 });
+    // knisperen na de knal
+    for (let i = 0; i < 8; i++) {
+      this.noise(0.03, { vol: 0.08, filter: 'highpass', freq: 4000, when: 0.25 + Math.random() * 0.9 });
+    }
   }
 
   horn() {
